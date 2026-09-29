@@ -1,0 +1,33 @@
+{
+  "tab_size": 2,
+  "hard_tabs": false,
+  "preferred_line_length": 120,
+  "ensure_final_newline_on_save": true,
+  "remove_trailing_whitespace_on_save": true,
+  "file_scan_exclusions": ["...", "**/.dub", "**/*.exe", "**/*.pdb"],
+  "lsp": {
+    "deno": {
+      "settings": {
+        "deno": {
+          "enable": true,
+          "unstable": true,
+        },
+      },
+    },
+  },
+  "languages": {
+    "D": {
+      "formatter": "language_server",
+    },
+    "JSON": {
+      "language_servers": ["json-language-server", "!deno"],
+    },
+    "JSONC": {
+      "language_servers": ["json-language-server", "!deno"],
+    },
+    "TypeScript": {
+      "language_servers": ["deno", "!typescript-language-server", "!vtsls", "!eslint"],
+      "formatter": "language_server",
+    },
+  },
+}

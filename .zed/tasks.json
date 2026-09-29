@@ -1,0 +1,50 @@
+[
+  {
+    "label": "deno: dev",
+    "command": "deno",
+    "args": ["task", "dev"],
+    "reveal": "always",
+  },
+  {
+    "label": "deno: lint",
+    "command": "deno",
+    "args": ["task", "lint"],
+    "reveal": "no_focus",
+    "hide": "on_success",
+  },
+  {
+    "label": "deno: test",
+    "command": "deno",
+    "args": ["task", "test"],
+    "reveal": "no_focus",
+    "hide": "on_success",
+  },
+  {
+    "label": "deno: fmt",
+    "command": "deno",
+    "args": ["fmt"],
+    "reveal": "no_focus",
+    "hide": "on_success",
+  },
+  {
+    "label": "deno: check $ZED_RELATIVE_FILE",
+    "command": "deno",
+    "args": ["check", "$ZED_RELATIVE_FILE"],
+    "reveal": "no_focus",
+    "hide": "on_success",
+  },
+  {
+    "label": "Build",
+    "command": "dub",
+    "args": ["build"],
+    "reveal": "no_focus",
+    "hide": "on_success",
+  },
+  {
+    "label": "dub: test",
+    "command": "dub",
+    "args": ["test"],
+    "reveal": "no_focus",
+    "hide": "on_success",
+  },
+]
