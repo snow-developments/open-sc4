@@ -1,5 +1,6 @@
 # Environment
 .envrc
+dub.selections.json
 
 # Subprojects
 subprojects/glfw
