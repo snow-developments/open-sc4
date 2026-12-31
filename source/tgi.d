@@ -324,11 +324,11 @@ enum TextGroup : uint {
   /// Misc. Item Names
   miscItemNames = 0xEA5524EB,
   /// Misc. Item Names
-  miscItemNames = 0x6A554AFD,
+  miscItemNamesAlt = 0x6A554AFD,
   /// Misc. Descriptions
   miscDescriptions = 0xEA5524EB,
   /// Misc. Descriptions
-  miscDescriptions = 0x6A554AFD,
+  miscDescriptionsAlt = 0x6A554AFD,
   /// Misc. Texts
   misc = 0xEA231E96,
   /// Popup window HTML

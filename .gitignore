@@ -1,3 +1,6 @@
+# Environment
+.envrc
+
 # Subprojects
 subprojects/glfw
 

@@ -14,8 +14,9 @@
   "subConfigurations": {
     "bindbc-glfw": "staticBC"
   },
+  "libs-linux": ["X11"],
   "libs-windows": ["glfw3", "msvcrt"],
-  "lflags-posix": ["$OPEN_SC4_PACKAGE_DIR/subprojects/glfw/src/libglfw.a"],
+  "lflags-posix": ["$OPEN_SC4_PACKAGE_DIR/subprojects/glfw/src/libglfw3.a"],
   "lflags-windows": ["/LIBPATH:$OPEN_SC4_PACKAGE_DIR/subprojects/glfw/src"],
   "versions": ["GLFW_33"],
   "preBuildCommands": [

@@ -57,31 +57,36 @@ class App : Window {
     import std.typecons : Yes;
 
     auto swapChain = this.surface.getCurrentTexture();
-    // TODO: Validate the texture descriptor is correct
-    auto swapChainTexture = swapChain.texture.wrap(this.surface.descriptor);
-    final switch (swapChain.status) {
-      case SurfaceTextureStatus.success:
-        // All good, could check for `swapChain.suboptimal` here.
+    final switch (cast(SurfaceTextureStatus) swapChain.status) {
+      case SurfaceTextureStatus.successOptimal:
+      case SurfaceTextureStatus.successSuboptimal:
+        // All good, could reconfigure the surface here if it is suboptimal.
         break;
-      case SurfaceTextureStatus.outOfMemory:
-        throw new Error("GPU device is out of memory!");
-      case SurfaceTextureStatus.deviceLost:
-        throw new Error("GPU device was lost!");
+      case SurfaceTextureStatus.error:
       case SurfaceTextureStatus.force32:
         throw new Error("Could not get swap chain texture: " ~ swapChain.status.text);
       case SurfaceTextureStatus.timeout:
       case SurfaceTextureStatus.outdated:
       case SurfaceTextureStatus.lost:
+      case SurfaceTextureStatus.occluded:
         // Skip this frame, and re-configure surface.
-        if (swapChain.texture !is null) swapChainTexture.destroy();
+        if (swapChain.texture !is null) wrap(swapChain.texture, this.surface.descriptor).release();
         auto size = this.size;
         this.resizeRenderTarget(device, size.width, size.height);
         return;
     }
+    // TODO: Validate the texture descriptor is correct
+    auto swapChainTexture = swapChain.texture.wrap(this.surface.descriptor);
+    auto swapChainView = swapChainTexture.defaultView;
+    // The surface can only be reconfigured once this frame's handles are dropped.
+    scope (exit) {
+      swapChainView.destroy();
+      swapChainTexture.release();
+    }
 
     auto encoder = device.createCommandEncoder();
     auto renderPass = encoder.beginRenderPass(
-      RenderPass.colorAttachment(swapChainTexture.defaultView, /* Black */ Color(0, 0, 0, 1))
+      RenderPass.colorAttachment(swapChainView, /* Black */ Color(0, 0, 0, 1))
     );
     //renderPass.setPipeline(pipeline.to!RenderPipeline);
     //renderPass.draw(3, 1);

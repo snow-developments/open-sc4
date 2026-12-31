@@ -18,7 +18,7 @@ version (D_Ddoc) {
   enum SUPPORTED_TARGET = true;
 } else {
   version (OSX) enum SUPPORTED_TARGET = true;
-  version (Linux) enum SUPPORTED_TARGET = true;
+  version (linux) enum SUPPORTED_TARGET = true;
   version (Windows) enum SUPPORTED_TARGET = true;
   static if (!__traits(compiles, SUPPORTED_TARGET)) enum SUPPORTED_TARGET = false;
   static assert(SUPPORTED_TARGET, "Unsupported target platform");
@@ -97,7 +97,7 @@ abstract class Window {
       nativeWindow.contentView.layer = metalLayer;
       surface = Surface.fromMetalLayer(this.gpu, metalLayer.asId);
     }
-    version (Linux) surface = Surface.fromXlib(
+    version (linux) surface = Surface.fromXlib(
       this.gpu, glfwGetX11Display().enforce, glfwGetX11Window(_window).enforce.to!uint
     );
     version (Windows) {
@@ -239,7 +239,7 @@ version (Windows) {
   extern(C) @nogc nothrow const(char)* glfwGetWin32Monitor(GLFWmonitor* monitor);
 }
 
-version (Linux) {
+version (linux) {
   // FIXME: Undefined return types: https://github.com/BindBC/bindbc-glfw/blob/6529ce4f67f69839a93de5e0bbe1150fab30d633/source/bindbc/glfw/bindstatic.d#L223
   extern(C) @nogc nothrow {
     void* glfwGetX11Display();
