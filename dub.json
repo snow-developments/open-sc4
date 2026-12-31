@@ -9,6 +9,9 @@
   "dependencies": {
     "bindbc-glfw": "~>1.1.0",
     "dbpf": "~windows",
+    "gamut": "~>3.5",
+    "nfde": "~>0.1.3",
+    "vibe-core": "~>2.15",
     "wgpu-d": "~wgpu-0.19"
   },
   "subConfigurations": {

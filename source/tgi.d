@@ -9,7 +9,11 @@ enum KnownType : uint {
   /// See_Also: <a href="https://wiki.sc4devotion.com/index.php?title=S3D">S3D</a> (SC4D Encyclopedia)
   s3d = 0x5AD0E817,
   /// See_Also: <a href="https://www.wiki.sc4devotion.com/index.php?title=Exemplar">Type ID</a> (SC4D Encyclopedia)
-  exemplar = 0x6534284A
+  exemplar = 0x6534284A,
+  /// See_Also: <a href="https://wiki.sc4devotion.com/index.php?title=FSH">FSH</a> (SC4D Encyclopedia)
+  fsh = 0x7AB50E44,
+  /// Portable Network Graphics images.
+  png = 0x856DDBAC
 }
 
 /// See_Also: $(OL
@@ -277,7 +281,7 @@ enum SoundGroup : uint {
   /// Audio Loop ID
   audioLoop = 0x0A4D1926,
   /// Fireworks,Riots, Children, Anger, Demo, Crime,Construction, Jet Effects
-  fireworks,Riots,Children,Anger,Demo,Crime,Construction,JetEffects = 0x0A4D192D,
+  eventEffects = 0x0A4D192D,
   /// Query Sounds
   query = 0x2A4D1940,
   /// Plop Effects
@@ -305,7 +309,7 @@ enum SoundGroup : uint {
   /// Fireworks Effects
   fireworks = 0xAA4D1933,
   /// Construction Effects
-  construction = 0xAA4D1933,
+  constructionEffects = 0xAA4D1933,
   /// Sims Effects
   sims = 0xAA4D1933,
   /// UDI Effects

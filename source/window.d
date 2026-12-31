@@ -109,6 +109,15 @@ abstract class Window {
     glfwSetWindowIconifyCallback(_window, ((GLFWwindow*, int iconified) nothrow {
       paused = iconified != 0;
     }).toDelegate.bindDelegate);
+    glfwSetKeyCallback(_window, ((GLFWwindow*, int key, int scancode, int action, int mods) nothrow {
+      if (action == GLFW_RELEASE) return;
+      try keyPressed(key);
+      catch (Exception error) lastError = error.msg;
+    }).toDelegate.bindDelegate);
+    glfwSetScrollCallback(_window, ((GLFWwindow*, double x, double y) nothrow {
+      try scrolled(y);
+      catch (Exception error) lastError = error.msg;
+    }).toDelegate.bindDelegate);
     glfwSetFramebufferSizeCallback(_window, ((GLFWwindow*, int width, int height) nothrow {
       import std.conv : ConvException;
       import std.exception : assumeWontThrow, ifThrown;
@@ -125,6 +134,20 @@ abstract class Window {
   string title() @property const {
     return _title;
   }
+  /// ditto
+  void title(string value) @property {
+    _title = value;
+    glfwSetWindowTitle(_window, value.toStringz);
+  }
+
+  /// A key was pressed or is repeating.
+  /// Params:
+  /// key = A GLFW key code.
+  void keyPressed(int key) {}
+  /// The mouse wheel turned.
+  /// Params:
+  /// offset = Positive away from the user.
+  void scrolled(double offset) {}
 
   /// Size of this window's framebuffer, in pixels.
   /// See_Also: GLFW's <a href="https://www.glfw.org/docs/3.3/window_guide.html#window_size">window size</a> documentation.
